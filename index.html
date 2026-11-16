@@ -177,7 +177,9 @@ const KEY_DATES = [
   { name: "No class — Fall break",         when: "Oct 12" },
   { name: "No class — Thanksgiving break", when: "Nov 25" },
   { name: "Exam week",                     when: "Dec 14–21" },
+  { name: "Final exam",                    when: "Dec 17, 4:00 PM - 6:00 PM" },
 ];
+
 
 // part: new section · week: a class week (slug builds the repo link)
 // tag classes: policy (grey) | flag (accent) · exam: a checkpoint row
@@ -222,19 +224,19 @@ const SCHEDULE = [
     tags: [["No LLM","policy"]] },
 
   { part: "Part 4", title: "Programming with AI tools" },
-  { week: 12, slug: "week12", topic: "Version control with Git",
-    detail: "Tracking changes · commits, branches, and GitHub",
+  { week: 12, slug: "week12", topic: "Reading code, handling errors, and GitHub",
+    detail: "Tracebacks and try/except · commits, branches, and pull requests · final project released",
     tags: [["Final Project","flag"],["LLM w/ Citation","policy"]] },
   { week: 13, slug: "week13", topic: "Thanksgiving Break",
-    detail: "No class · Thanksgiving holiday",
+    detail: "No class · optional reading: Git and Streamlit",
     tags: [["LLM as Object","policy"]] },
-  { week: 14, slug: "week14", topic: "Evaluating & debugging AI-generated code",
-    detail: "Finding subtle bugs and unstated assumptions · verifying with tests · when to trust it",
+  { week: 14, slug: "week14", topic: "Testing and decorators",
+    detail: "Testing with pytest · checking AI-generated code with tests · decorators: what they are and the ones you will see",
     tags: [["LLM as Object","policy"]] },
   { week: 15, slug: "week15", topic: "Final project",
-    detail: "Building with AI assistance",
+    detail: "Evaluating each other's code · review",
     tags: [["LLM w/ Citation","policy"]] },
-  { exam: "Final exam", note: "in person · during exam week" },
+  { exam: "Final exam", note: "Thu, Dec 17	4:00 PM - 6:00 PM" },
 ];
 
 /* =========================================================================
