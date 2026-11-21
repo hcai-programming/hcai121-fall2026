@@ -28,7 +28,7 @@ import sys
 from collections import Counter
 
 WORD_LENGTH = 5
-DEFAULT_GUESSES = 6          # change this, or use --guesses on the command line
+DEFAULT_GUESSES = 6  # change this, or use --guesses on the command line
 
 # Tile states.
 GREEN, YELLOW, GRAY, UNUSED = "green", "yellow", "gray", "unused"
@@ -38,15 +38,15 @@ GREEN, YELLOW, GRAY, UNUSED = "green", "yellow", "gray", "unused"
 RANK = {UNUSED: 0, GRAY: 1, YELLOW: 2, GREEN: 3}
 
 ANSI = {
-    GREEN: "\033[1;97;42m",     # bold white on green
-    YELLOW: "\033[1;30;43m",    # bold black on yellow
-    GRAY: "\033[1;97;100m",     # bold white on gray
+    GREEN: "\033[1;97;42m",  # bold white on green
+    YELLOW: "\033[1;30;43m",  # bold black on yellow
+    GRAY: "\033[1;97;100m",  # bold white on gray
 }
 RESET = "\033[0m"
 DIM = "\033[2m"
 
-MARK = {GREEN: "G", YELLOW: "Y", GRAY: "."}      # used by --no-color
-EMOJI = {GREEN: "🟩", YELLOW: "🟨", GRAY: "⬜"}   # end-of-game summary grid
+MARK = {GREEN: "G", YELLOW: "Y", GRAY: "."}  # used by --no-color
+EMOJI = {GREEN: "🟩", YELLOW: "🟨", GRAY: "⬜"}  # end-of-game summary grid
 
 PRAISE = ("Genius!", "Magnificent!", "Impressive!", "Splendid!", "Great!", "Phew!")
 
@@ -133,9 +133,10 @@ yield young youth
 """.split()
 
 
-# --------------------------------------------------------------------------
+# -------------------------------------------------------------
 # Game logic
-# --------------------------------------------------------------------------
+# -------------------------------------------------------------
+
 
 def score_guess(guess: str, answer: str) -> list:
     """Return a color (GREEN / YELLOW / GRAY) for each letter of ``guess``.
@@ -167,9 +168,10 @@ def update_tracker(tracker: dict, guess: str, scores: list) -> None:
             tracker[g] = s
 
 
-# --------------------------------------------------------------------------
+# -------------------------------------------------------------
 # Display
-# --------------------------------------------------------------------------
+# -------------------------------------------------------------
+
 
 def tile(letter: str, state: str) -> str:
     """One colored tile, e.g. a white-on-green ' A '."""
@@ -225,6 +227,7 @@ def share_grid(history: list, max_guesses: int, won_in) -> str:
 # Input
 # --------------------------------------------------------------------------
 
+
 def read_guess(turn: int, max_guesses: int) -> str:
     while True:
         try:
@@ -259,13 +262,16 @@ def load_words(path: str) -> list:
 # One round, and the main loop
 # --------------------------------------------------------------------------
 
+
 def play_round(answer: str, max_guesses: int, color: bool) -> bool:
     """Play a single game; return True if the player found the word."""
     tracker = {c: UNUSED for c in string.ascii_lowercase}
     history = []
 
-    print(f"\nI'm thinking of a {WORD_LENGTH}-letter word. "
-          f"You have {max_guesses} guesses.")
+    print(
+        f"\nI'm thinking of a {WORD_LENGTH}-letter word. "
+        f"You have {max_guesses} guesses."
+    )
 
     while len(history) < max_guesses:
         guess = read_guess(len(history) + 1, max_guesses)
@@ -290,15 +296,28 @@ def play_round(answer: str, max_guesses: int, color: bool) -> bool:
 
 def main(argv=None) -> None:
     parser = argparse.ArgumentParser(description="Play Wordle in the terminal.")
-    parser.add_argument("--guesses", type=int, default=DEFAULT_GUESSES,
-                        metavar="N",
-                        help=f"number of guesses allowed (default: {DEFAULT_GUESSES})")
-    parser.add_argument("--words", metavar="FILE",
-                        help="file of words (one per line) to draw answers from")
-    parser.add_argument("--answer", metavar="WORD",
-                        help="use WORD as the secret word instead of a random one")
-    parser.add_argument("--no-color", action="store_true",
-                        help="print plain text instead of colored tiles")
+    parser.add_argument(
+        "--guesses",
+        type=int,
+        default=DEFAULT_GUESSES,
+        metavar="N",
+        help=f"number of guesses allowed (default: {DEFAULT_GUESSES})",
+    )
+    parser.add_argument(
+        "--words",
+        metavar="FILE",
+        help="file of words (one per line) to draw answers from",
+    )
+    parser.add_argument(
+        "--answer",
+        metavar="WORD",
+        help="use WORD as the secret word instead of a random one",
+    )
+    parser.add_argument(
+        "--no-color",
+        action="store_true",
+        help="print plain text instead of colored tiles",
+    )
     args = parser.parse_args(argv)
 
     if args.guesses < 1:
@@ -313,13 +332,15 @@ def main(argv=None) -> None:
     pool = load_words(args.words) if args.words else ANSWERS
     color = not args.no_color
     if os.name == "nt":
-        os.system("")   # nudge Windows terminals into interpreting ANSI colors
+        os.system("")  # nudge Windows terminals into interpreting ANSI colors
 
     print("\nW O R D L E")
     if color:
-        print(f"{tile('a', GREEN)} right spot   "
-              f"{tile('b', YELLOW)} wrong spot   "
-              f"{tile('c', GRAY)} not in word")
+        print(
+            f"{tile('a', GREEN)} right spot   "
+            f"{tile('b', YELLOW)} wrong spot   "
+            f"{tile('c', GRAY)} not in word"
+        )
     else:
         print("Marks under each guess: G right spot, Y wrong spot, . not in word")
 
@@ -327,7 +348,7 @@ def main(argv=None) -> None:
         answer = fixed if fixed else random.choice(pool)
         play_round(answer, args.guesses, color)
 
-        if fixed:               # replaying a fixed word would be no fun
+        if fixed:  # replaying a fixed word would be no fun
             break
         try:
             again = input("\nPlay again? [y/N] ").strip().lower()
@@ -345,4 +366,4 @@ if __name__ == "__main__":
     except KeyboardInterrupt:
         print("\nGoodbye!")
     except BrokenPipeError:
-        sys.exit(0)   # e.g. output piped through `head`
+        sys.exit(0)  # e.g. output piped through `head`

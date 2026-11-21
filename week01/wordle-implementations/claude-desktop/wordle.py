@@ -585,7 +585,6 @@ def score_guess(guess, answer):
     have already been accounted for.
     """
     colors = ["gray"] * WORD_LENGTH
-
     # First pass: mark greens and count the answer letters not yet matched.
     remaining = {}
     for i, (g, a) in enumerate(zip(guess, answer)):

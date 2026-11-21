@@ -12,6 +12,9 @@
 
   - [open try-except.ipynb in Colab](https://colab.research.google.com/github/hcai-programming/hcai121-fall2026/blob/main/week12/try-except.ipynb).
 
+  - [Git slides](https://colab.research.google.com/github/hcai-programming/hcai121-fall2026/blob/main/week12/git-intro-part1.pdf)
+
+
 ## Final Project
 
 The final project is available here: [https://github.com/hcai-programming/hcai121-toolbox](https://github.com/hcai-programming/hcai121-toolbox).
