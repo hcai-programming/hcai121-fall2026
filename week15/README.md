@@ -2,20 +2,19 @@
 
 ## Topics
 
-- Evaluating each other's code
 - Review
 
+[Quiz 11 solutions - Open in Colab](https://colab.research.google.com/github/hcai-programming/hcai121-fall2026/blob/main/week15/quiz11-solutions.ipynb)
 
 ## Final project
 
-- Mon 12/7: your evaluation of another student's game or tool is due.
-
 See the [Class Toolbox repository](https://github.com/hcai-programming/hcai121-toolbox) for the instructions.
-
 
 ## Final exam
 
 Thursday, December 17, 4:00 PM to 6:00 PM.
+
+[Final exam review](final-exam-review.pdf)
 
 
 ## In class
